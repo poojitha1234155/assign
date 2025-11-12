@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="test">hello<b>world</b></div>
+    <p class="msg">hi</p>
+    <ul id ="list"><li>one</li></ul>
+    <div id="demo">Text</div>
+    <ul id="items"><li>apple</li><li>banana</li></ul>
+    <h2>Student List</h2>
+     <ul id="students">
+      <li>John</li>
+      <li>Emma</li>
+       </ul>
+    <input id="name" placeholder="Enter name">
+  <button onclick="addName()">Add</button>
+  <button onclick="removeName()">Remove Last</button>
+
+
+
+
+
+</body>
+</html>
+<script>
+    console.log(document.getElementById("test").innerText);
+    console.log(document.getElementById("test").innerHTML);
+    // output:hello world
+const msg = document.getElementsByClassName("msg");
+console.log(msg[0].textContent);
+
+
+const ul=document.getElementById("list");
+const li=document.createElement("li");
+li.innerText ="tw0";
+ul.appendChild(li);
+console.log(ul.innerHTML);
+
+
+document.querySelector("#demo").append("JS");
+console.log(document.getElementById("demo").textContent);
+
+
+const list=document.getElementById("items");
+list.removeChild(list.firstElementChild);
+console.log(list.innerText);
+
+
+
+
+function addName() {
+  let name = document.getElementById("name").value.trim();
+  if (name) {
+    let li = document.createElement("li");
+    li.innerText = name;
+    document.getElementById("students").appendChild(li);
+    document.getElementById("name").value = "";
+  }
+}
+
+
+function removeName() {
+  let list = document.getElementById("students");
+  if (list.lastElementChild) list.removeChild(list.lastElementChild);
+}
+
+
+// document.getElementById("students").lastElementChild?.remove();
+
+
+</script>
